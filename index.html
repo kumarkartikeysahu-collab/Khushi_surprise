@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE_LETTER.txt — Interactive 52-Language Portrait</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- Interactive Stage -->
+  <main class="reel-viewport">
+    <div class="reel-frame" id="reelFrame">
+      <canvas id="sceneCanvas" width="1080" height="1920"></canvas>
+
+      <div class="vignette-overlay" aria-hidden="true"></div>
+      <div class="scanlines-overlay" aria-hidden="true"></div>
+
+      <!-- Live hovered language toast (appears smoothly when interacting) -->
+      <div class="lang-pill" id="langPill" aria-live="polite">
+        <span class="lang-heart">♥</span>
+        <span id="langText">Move your cursor over the portrait</span>
+      </div>
+
+      <!-- Bottom interactive dock -->
+      <div class="bottom-dock">
+        <!-- Interactive control bar -->
+        <div class="controls-bar" role="toolbar" aria-label="Interactive portrait controls">
+          <div class="mode-pills" role="group" aria-label="Reveal mode">
+            <button class="pill-btn active" data-mode="spotlight" type="button">Spotlight</button>
+            <button class="pill-btn" data-mode="color" type="button">Full Color</button>
+            <button class="pill-btn" data-mode="bw" type="button">B&amp;W</button>
+            <button class="pill-btn" data-mode="invert" type="button">Invert</button>
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <label class="ctrl-slider" title="Spotlight size">
+            <span>Glow</span>
+            <input id="radiusSlider" type="range" min="70" max="320" value="165" />
+          </label>
+
+          <div class="ctrl-divider"></div>
+
+          <button class="icon-btn" id="resetViewBtn" type="button" title="Reset zoom & pan (R)">↺</button>
+          <button class="icon-btn" id="uploadBtn" type="button" title="Upload your own photo">↑ Photo</button>
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <button class="icon-btn accent" id="snapshotBtn" type="button" title="Save current view as PNG">↓ PNG</button>
+        </div>
+      </div>
+
+      <!-- Subtle first-load hint -->
+      <div class="hint-chip" id="hintChip">
+        Move cursor to glow · Scroll to zoom · Click to burst hearts · Drag to pan
+      </div>
+
+      <!-- Drag-drop veil -->
+      <div class="drop-veil" id="dropVeil">
+        <div class="drop-box">
+          <strong>Drop a portrait photo</strong>
+          <span>Creates an interactive 52-language love letter portrait</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/default-portrait.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
